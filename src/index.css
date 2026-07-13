@@ -697,7 +697,11 @@ body {
 	}
 
 	#contact {
-		@apply dark:bg-dark-700 absolute top-60 left-5/12 max-w-2xl rounded-xl bg-white text-black shadow-2xl drop-shadow-2xl transition-colors duration-300 max-sm:hidden dark:text-white;
+		@apply dark:bg-dark-700 absolute flex w-[min(72vw,56rem)] max-w-[90vw] flex-col overflow-hidden rounded-xl bg-white text-black shadow-2xl drop-shadow-2xl transition-colors duration-300 max-sm:hidden dark:text-white;
+
+		&.desktop-window {
+			@apply overflow-hidden;
+		}
 
 		h2 {
 			@apply w-full text-center text-sm font-bold;
@@ -757,7 +761,7 @@ body {
 	}
 
 	#photos {
-		@apply dark:bg-dark-700 absolute top-96 left-1/2 flex w-[min(80vw,56rem)] max-w-[90vw] -translate-y-1/2 flex-col overflow-hidden rounded-xl bg-white shadow-2xl drop-shadow-2xl transition-colors duration-300 max-sm:hidden;
+		@apply dark:bg-dark-700 absolute flex w-[min(80vw,56rem)] max-w-[90vw] flex-col overflow-hidden rounded-xl bg-white shadow-2xl drop-shadow-2xl transition-colors duration-300 max-sm:hidden;
 
 		&.desktop-window {
 			@apply overflow-hidden;
