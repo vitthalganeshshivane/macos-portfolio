@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useDebugStore } from './useDebugMode';
 
 export function useKeyboardShortcuts(): void {
-  const { toggleResizeExperiment, toggleMetrics, showMetrics } = useDebugStore();
+  const { toggleResizeExperiment, toggleMetrics } = useDebugStore();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

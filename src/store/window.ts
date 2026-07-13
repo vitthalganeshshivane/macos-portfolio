@@ -80,7 +80,7 @@ const createWindowMeta = (windowKey: WindowKey): WindowMeta => ({
 });
 
 const useWindowStore = create<WindowState>()(
-	immer((set, get) => ({
+	immer((set) => ({
 		windows: Object.keys(WINDOW_CONFIG).reduce((acc, key) => {
 			acc[key as WindowKey] = createWindowMeta(key as WindowKey);
 			return acc;
@@ -109,6 +109,9 @@ const useWindowStore = create<WindowState>()(
 				win.isOpen = false;
 				win.zIndex = INITIAL_Z_INDEX;
 				win.data = null;
+				win.isMaximized = false;
+				win.prevPosition = null;
+				win.prevSize = null;
 			});
 		},
 

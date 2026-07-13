@@ -16,10 +16,10 @@ export interface ResizeConstraints {
 }
 
 export interface ResizeDirection {
-  N: boolean;
-  S: boolean;
-  E: boolean;
-  W: boolean;
+  N?: boolean;
+  S?: boolean;
+  E?: boolean;
+  W?: boolean;
 }
 
 export interface ResizeState {
