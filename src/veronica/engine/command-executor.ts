@@ -14,7 +14,7 @@ import { aiRegistry, buildAIRequest, formatAIResponse } from '../ai';
 export async function executeCommand(
 	rawInput: string,
 	context: CommandContext,
-	conversationHistory: Array<{ role: 'user' | 'assistant'; content: string }>,
+	conversationHistory: { role: 'user' | 'assistant'; content: string }[],
 	onLoadingChange: (loading: boolean) => void,
 	onAppendLines: (lines: TerminalLine[]) => void,
 ): Promise<TerminalLine[]> {
@@ -46,6 +46,7 @@ export async function executeCommand(
 		return await handleAIRequest(
 			trimmed,
 			inputLine,
+			context,
 			conversationHistory,
 			onLoadingChange,
 			onAppendLines,
@@ -84,6 +85,7 @@ export async function executeCommand(
 	return await handleAIRequest(
 		trimmed,
 		inputLine,
+		context,
 		conversationHistory,
 		onLoadingChange,
 		onAppendLines,
@@ -93,7 +95,8 @@ export async function executeCommand(
 async function handleAIRequest(
 	userMessage: string,
 	inputLine: InputLine,
-	conversationHistory: Array<{ role: 'user' | 'assistant'; content: string }>,
+	context: CommandContext,
+	conversationHistory: { role: 'user' | 'assistant'; content: string }[],
 	onLoadingChange: (loading: boolean) => void,
 	onAppendLines: (lines: TerminalLine[]) => void,
 ): Promise<TerminalLine[]> {
@@ -118,7 +121,7 @@ async function handleAIRequest(
 	onLoadingChange(true);
 
 	try {
-		const request = buildAIRequest(userMessage, conversationHistory);
+		const request = buildAIRequest(userMessage, conversationHistory, context);
 		const response = await aiRegistry.route(request);
 		const responseLines = formatAIResponse(response.text);
 
@@ -145,6 +148,10 @@ async function handleAIRequest(
 		}
 		if (errorMessage.includes('401') || errorMessage.includes('403')) {
 			return [{ kind: 'error', text: 'Provider auth failed. Check API key.' }];
+		}
+		// Browser TypeError: "Failed to fetch" — usually CORS or network down
+		if (errorName === 'TypeError' && errorMessage.includes('Failed to fetch')) {
+			return [{ kind: 'error', text: 'Network error. Check your connection and try again.' }];
 		}
 
 		return [{ kind: 'error', text: `Provider error: ${errorMessage}` }];
