@@ -14,7 +14,7 @@ export function ResizeHandle({ direction, onResizeStart }: ResizeHandleProps): R
   const isCorner = (direction.N || direction.S) && (direction.E || direction.W);
 
   const classes = [
-    'absolute',
+    'absolute z-50 pointer-events-auto',
     isN && 'top-0 left-1 right-1 h-2 cursor-ns-resize',
     isS && 'bottom-0 left-1 right-1 h-2 cursor-ns-resize',
     isE && 'right-0 top-1 bottom-1 w-2 cursor-ew-resize',
